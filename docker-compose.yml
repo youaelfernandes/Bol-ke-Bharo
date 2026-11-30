@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - WHISPER_URL=http://whisper:8000
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-}
+    depends_on:
+      - whisper
+  whisper:
+    build: ./whisper
+    environment:
+      - WHISPER_MODEL=${WHISPER_MODEL:-small}
